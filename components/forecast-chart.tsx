@@ -34,23 +34,23 @@ export function ForecastChart({ data }: ForecastChartProps) {
 
   return (
     <div className="glass rounded-xl p-3 sm:p-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0 mb-3 sm:mb-4">
-        <h3 className="text-sm sm:text-lg font-semibold text-foreground">7-Day Forecast</h3>
-        <div className="flex gap-3 sm:gap-4 text-[10px] sm:text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0 mb-2 sm:mb-4">
+        <h3 className="text-xs sm:text-lg font-semibold text-foreground">7-Day Forecast</h3>
+        <div className="flex gap-3 sm:gap-4 text-[9px] sm:text-xs">
           <div className="flex items-center gap-1 sm:gap-1.5">
-            <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-chart-1" />
+            <div className="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-chart-1" />
             <span className="text-muted-foreground">PM2.5</span>
           </div>
           <div className="flex items-center gap-1 sm:gap-1.5">
-            <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-chart-2" />
+            <div className="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-chart-2" />
             <span className="text-muted-foreground">PM10</span>
           </div>
         </div>
       </div>
 
-      <div className="h-[120px] sm:h-[180px]">
+      <div className="h-[80px] sm:h-[180px]">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={chartData} margin={{ top: 5, right: 5, left: -30, bottom: 0 }}>
+          <AreaChart data={chartData} margin={{ top: 2, right: 2, left: -35, bottom: 0 }}>
             <defs>
               <linearGradient id="pm25Gradient" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="var(--color-chart-1)" stopOpacity={0.5} />

@@ -1,10 +1,12 @@
 "use client"
 
+import type React from "react"
+
 import { useState, useCallback } from "react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetDescription } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Globe, Search, Loader2, MapPin, AlertTriangle } from "lucide-react"
+import { Globe, Search, Loader2, AlertTriangle, ExternalLink } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getAQICategory } from "@/lib/aqi-utils"
 
@@ -90,6 +92,12 @@ export function CountryPollutedCities({ onCitySelect }: CountryPollutedCitiesPro
     setIsOpen(false)
   }
 
+  const handleLocationClick = (e: React.MouseEvent, cityName: string) => {
+    e.stopPropagation() // Prevent triggering the city selection
+    const searchQuery = encodeURIComponent(cityName)
+    window.open(`https://www.google.com/search?q=${searchQuery}`, "_blank")
+  }
+
   const getAQIColor = (aqi: number) => {
     if (aqi <= 50) return "#22c55e"
     if (aqi <= 100) return "#eab308"
@@ -108,7 +116,7 @@ export function CountryPollutedCities({ onCitySelect }: CountryPollutedCitiesPro
           <span className="sm:hidden">Rankings</span>
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-md bg-background/95 backdrop-blur-xl border-border/50 overflow-y-auto">
+      <SheetContent className="w-full sm:max-w-md bg-background/95 backdrop-blur-xl border-border/50 overflow-y-auto px-4 sm:px-6">
         <SheetHeader className="space-y-1">
           <SheetTitle className="flex items-center gap-2 text-foreground">
             <Globe className="w-5 h-5 text-primary" />
@@ -218,8 +226,13 @@ export function CountryPollutedCities({ onCitySelect }: CountryPollutedCitiesPro
                         <p className="text-[10px] text-muted-foreground">AQI</p>
                       </div>
 
-                      {/* Click indicator */}
-                      <MapPin className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                      <button
+                        onClick={(e) => handleLocationClick(e, city.station.name)}
+                        className="p-1.5 rounded-md hover:bg-muted/50 transition-colors shrink-0"
+                        title="Search on Google"
+                      >
+                        <ExternalLink className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
+                      </button>
                     </button>
                   )
                 })}

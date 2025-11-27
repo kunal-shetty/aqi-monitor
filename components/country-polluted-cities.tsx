@@ -117,15 +117,20 @@ export function CountryPollutedCities({ onCitySelect }: CountryPollutedCitiesPro
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md bg-background/95 backdrop-blur-xl border-border/50 overflow-y-auto px-4 sm:px-6">
-        <SheetHeader className="space-y-1">
-          <SheetTitle className="flex items-center gap-2 text-foreground">
+        <SheetHeader className="space-y-1 pb-4 border-b border-border/30 mb-6">
+          <SheetTitle className="flex items-center gap-2 text-foreground text-xl font-bold">
             <Globe className="w-5 h-5 text-primary" />
-            Most Polluted Cities
+            AQI Monitor
           </SheetTitle>
-          <SheetDescription>Enter a country name to see its most polluted cities ranked by AQI</SheetDescription>
+          <SheetDescription className="text-base font-medium text-foreground/80">
+            Most Polluted Cities Ranking
+          </SheetDescription>
+          <p className="text-xs text-muted-foreground pt-1">
+            Enter a country name to see its most polluted cities ranked by AQI
+          </p>
         </SheetHeader>
 
-        <div className="mt-6 space-y-4">
+        <div className="space-y-4">
           {/* Search input */}
           <div className="flex gap-2">
             <div className="relative flex-1">

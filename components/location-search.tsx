@@ -80,45 +80,7 @@ export function LocationSearch({ onSearch, onUseMyLocation, isLoading, recentSea
         Use My Location
       </Button>
 
-      {/* Dropdown suggestions */}
-      {isFocused && (
-        <div className="absolute top-full left-0 right-0 mt-2 glass-strong rounded-xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-          {recentSearches.length > 0 && (
-            <div className="mb-3">
-              <p className="text-xs font-medium text-muted-foreground mb-2 flex items-center gap-1">
-                <History className="w-3 h-3" />
-                Recent Searches
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {recentSearches.slice(0, 4).map((city) => (
-                  <button
-                    key={city}
-                    onClick={() => handleCityClick(city)}
-                    className="px-3 py-1.5 text-sm rounded-lg bg-muted/50 hover:bg-muted text-foreground transition-colors"
-                  >
-                    {city}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div>
-            <p className="text-xs font-medium text-muted-foreground mb-2">Popular Cities</p>
-            <div className="flex flex-wrap gap-2">
-              {popularCities.map((city) => (
-                <button
-                  key={city}
-                  onClick={() => handleCityClick(city)}
-                  className="px-3 py-1.5 text-sm rounded-lg bg-muted/50 hover:bg-muted text-foreground transition-colors"
-                >
-                  {city}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+    
     </div>
   )
 }

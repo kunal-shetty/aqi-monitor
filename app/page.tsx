@@ -110,7 +110,7 @@ export default function AQIApp() {
               <div className="animate-in fade-in slide-in-from-left-4 duration-500">
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-2">
                   <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                    AirPulse
+                    AQI Monitor
                   </span>
                 </h1>
                 {aqiData && (

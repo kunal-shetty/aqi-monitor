@@ -61,7 +61,7 @@ export function PollutantCard({ type, value, index }: PollutantCardProps) {
   if (!info) return null
 
   return (
-    <div
+    <div  
       className={cn(
         "glass rounded-xl p-3 sm:p-4 transition-all duration-300 cursor-pointer",
         "hover:scale-[1.02] hover:shadow-lg animate-in fade-in slide-in-from-bottom-4",

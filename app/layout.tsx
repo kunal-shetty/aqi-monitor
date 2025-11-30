@@ -9,8 +9,8 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 // <CHANGE> Updated metadata for AQI app
 export const metadata: Metadata = {
-  title: "AirPulse - Air Quality Monitor",
-  description: "Real-time air quality monitoring with beautiful visualizations",
+  title: "AQI - Air Quality Monitor",
+  description: "Real-time air quality monitoring app",
   generator: "v0.app",
 }
 

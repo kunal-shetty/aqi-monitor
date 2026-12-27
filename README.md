@@ -1,30 +1,41 @@
-# AQI monitoring app
+# AQI Monitor
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Live air quality for any city, with forecasts and advice on what to do about it.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/kunals-projects-52ede66b/v0-aqi-monitoring-app)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/lyEm7HPfwoT)
+**Live:** [aqi-monitoring-app.vercel.app](https://aqi-monitoring-app.vercel.app)
 
-## Overview
+## Features
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+- Live AQI with pollutant and weather details
+- 24-hour and 7-day forecasts
+- Map view and city comparison
+- Most polluted cities by country
+- Health advice and activity suitability
+- Export the AQI card as an image
 
-## Deployment
+## Built with
 
-Your project is live at:
+Next.js 16, React 19, TypeScript, Tailwind CSS, Leaflet, Chart.js
 
-**[https://vercel.com/kunals-projects-52ede66b/v0-aqi-monitoring-app](https://vercel.com/kunals-projects-52ede66b/v0-aqi-monitoring-app)**
+## Getting started
 
-## Build your app
+```bash
+git clone https://github.com/kunal-shetty/aqi-monitoring-app.git
+cd aqi-monitoring-app
+npm install
+npm run dev
+```
 
-Continue building your app on:
+Open [http://localhost:3000](http://localhost:3000).
 
-**[https://v0.app/chat/lyEm7HPfwoT](https://v0.app/chat/lyEm7HPfwoT)**
+## Project structure
 
-## How It Works
+| Path | Contents |
+| --- | --- |
+| `app/page.tsx` | Main screen |
+| `components` | Gauge, forecast, map and advice |
+| `lib/aqi-utils.ts` | AQI levels and advice |
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+## Data source
+
+Air quality data comes from the [World Air Quality Index project](https://waqi.info).
